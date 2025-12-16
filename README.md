@@ -1,36 +1,139 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Thinkific User Export
+
+Own your data. Export your Thinkific users to CSV in seconds.
+
+A simple, privacy-focused tool that lets course creators export their complete user list from Thinkific to a CSV file. Part of a larger "content creator data freedom" initiative.
+
+## Features
+
+- **One-click export** - Enter your subdomain and API key, click export, done
+- **Complete user data** - Exports all users with pagination handling (no limits)
+- **Privacy-first** - Your API key is never stored; it's only used for the single request
+- **Clean CSV output** - Properly formatted with escaped values and sensible columns
+- **No account required** - No sign-up, no tracking, just a tool that works
+
+## CSV Output
+
+The exported CSV includes the following columns:
+
+| Column | Description |
+|--------|-------------|
+| `id` | Thinkific user ID |
+| `email` | User's email address |
+| `first_name` | First name |
+| `last_name` | Last name |
+| `full_name` | Combined first + last name |
+| `created_at` | Account creation date |
+| `last_sign_in_at` | Most recent login |
+| `roles` | User roles (semicolon-separated if multiple) |
+
+Files are named: `thinkific-users-{subdomain}-{YYYY-MM-DD}.csv`
+
+## Getting Your Thinkific API Key
+
+1. Log into your Thinkific admin dashboard
+2. Go to **Settings** > **Code & analytics** > **API**
+3. Copy your API key
+
+> **Note:** API access requires a Thinkific Pro + Growth plan or higher.
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+
+- npm
+
+### Installation
 
 ```bash
+# Clone the repository
+git clone https://github.com/yourusername/thinkific-user-export.git
+cd thinkific-user-export
+
+# Install dependencies
+npm install
+
+# Start the development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Running on a Different Port
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+If port 3000 is already in use:
 
-## Learn More
+```bash
+npm run dev -- -p 3001
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Deployment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Deploy to Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The easiest way to deploy is with [Vercel](https://vercel.com):
 
-## Deploy on Vercel
+1. Push your code to GitHub
+2. Import the repository in Vercel
+3. Deploy (zero configuration needed)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The app works out of the box on Vercel's serverless functions.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Other Platforms
+
+This is a standard Next.js 14 app with App Router. It can be deployed to any platform that supports Next.js:
+
+- Netlify
+- Railway
+- Render
+- Self-hosted with `npm run build && npm start`
+
+## Tech Stack
+
+- **Framework:** Next.js 14 (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **API:** Thinkific Public API v1
+
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── api/
+│   │   └── export-users/
+│   │       └── route.ts    # API endpoint for Thinkific integration
+│   ├── page.tsx            # Main page with export form
+│   ├── layout.tsx          # Root layout
+│   └── globals.css         # Global styles
+```
+
+## How It Works
+
+1. **User enters credentials** - Subdomain and API key in the form
+2. **API route fetches users** - Server-side route calls Thinkific API with pagination
+3. **All pages collected** - Continues fetching until no more pages remain
+4. **CSV generated client-side** - Browser creates and downloads the CSV file
+
+The API key never touches a database or logs - it's passed directly to Thinkific and discarded.
+
+## Error Handling
+
+| Error | Meaning |
+|-------|---------|
+| "Invalid API key or subdomain" | Check your credentials are correct |
+| "API access requires Thinkific Pro + Growth plan" | Your Thinkific plan doesn't include API access |
+| "Could not connect to Thinkific" | Network issue or Thinkific is down |
+
+## Contributing
+
+Contributions are welcome! Feel free to open issues or submit pull requests.
+
+## License
+
+MIT
+
+---
+
+Built for course creators who believe in data ownership.
