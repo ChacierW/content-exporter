@@ -68,26 +68,6 @@ If port 3000 is already in use:
 npm run dev -- -p 3001
 ```
 
-## Deployment
-
-### Deploy to Vercel
-
-The easiest way to deploy is with [Vercel](https://vercel.com):
-
-1. Push your code to GitHub
-2. Import the repository in Vercel
-3. Deploy (zero configuration needed)
-
-The app works out of the box on Vercel's serverless functions.
-
-### Other Platforms
-
-This is a standard Next.js 14 app with App Router. It can be deployed to any platform that supports Next.js:
-
-- Netlify
-- Railway
-- Render
-- Self-hosted with `npm run build && npm start`
 
 ## Tech Stack
 
